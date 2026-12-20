@@ -1,0 +1,21 @@
+Nov 18 01:52:11 eng-jumphost sshd[4120]: Accepted publickey for otadmin from 10.50.1.15 port 52114 ssh2
+Nov 18 01:52:11 eng-jumphost sshd[4120]: pam_unix(sshd:session): session opened for user otadmin by (uid=0)
+Nov 18 01:55:03 eng-ws-03 sshd[8831]: Accepted password for engineer1 from 10.50.1.15 port 52301 ssh2
+Nov 18 01:55:03 eng-ws-03 sshd[8831]: pam_unix(sshd:session): session opened for user engineer1 by (uid=0)
+Nov 18 01:58:44 eng-ws-01 sshd[2201]: Failed password for invalid user admin from 203.0.113.88 port 44122 ssh2
+Nov 18 01:58:47 eng-ws-01 sshd[2201]: Failed password for invalid user admin from 203.0.113.88 port 44122 ssh2
+Nov 18 01:58:51 eng-ws-01 sshd[2201]: Failed password for invalid user root from 203.0.113.88 port 44123 ssh2
+Nov 18 01:59:02 eng-ws-01 sshd[2204]: Accepted password for eng_ops from 203.0.113.88 port 44130 ssh2
+Nov 18 01:59:02 eng-ws-01 sshd[2204]: pam_unix(sshd:session): session opened for user eng_ops by (uid=0)
+Nov 18 02:01:17 eng-ws-01 sudo: eng_ops : TTY=pts/0 ; PWD=/home/eng_ops ; USER=root ; COMMAND=/bin/bash
+Nov 18 02:03:45 eng-ws-01 sshd[2310]: Accepted publickey for eng_ops from 203.0.113.88 port 44201 ssh2
+Nov 18 02:03:45 eng-ws-01 sshd[2310]: pam_unix(sshd:session): session opened for user eng_ops by (uid=0)
+Nov 18 02:07:12 eng-jumphost sshd[4188]: Accepted publickey for otadmin from 10.50.1.15 port 52440 ssh2
+Nov 18 02:11:33 eng-ws-02 sshd[5510]: Failed password for engineer2 from 10.50.3.40 port 51002 ssh2
+Nov 18 02:14:08 eng-ws-01 systemd-logind[812]: New session 47 of user eng_ops.
+Nov 18 02:18:55 eng-ws-01 sshd[2455]: pam_unix(sshd:session): session closed for user eng_ops
+Nov 18 02:22:10 eng-ws-03 sshd[8902]: pam_unix(sshd:session): session closed for user engineer1
+Nov 18 02:31:04 eng-jumphost sshd[4201]: Accepted publickey for otadmin from 10.50.1.15 port 52510 ssh2
+Nov 18 02:45:19 eng-ws-01 sshd[2501]: Failed password for eng_ops from 198.51.100.23 port 39811 ssh2
+Nov 18 02:45:22 eng-ws-01 sshd[2501]: Failed password for eng_ops from 198.51.100.23 port 39811 ssh2
+Nov 18 03:01:00 eng-jumphost CRON[4300]: pam_unix(cron:session): session opened for user root by (uid=0)
