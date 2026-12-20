@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-12-03T12:00:00Z",
+  "source": "simulated-IRR-extract",
+  "objects": [
+    {
+      "type": "route",
+      "route": "203.0.113.0/24",
+      "origin": 64500,
+      "descr": "Financial Services Customer Primary Prefix",
+      "mnt-by": "MAINT-FINSVC-64500",
+      "source": "RIPE"
+    },
+    {
+      "type": "route",
+      "route": "198.51.100.0/22",
+      "origin": 64500,
+      "descr": "Secondary customer aggregate",
+      "mnt-by": "MAINT-FINSVC-64500",
+      "source": "RIPE"
+    },
+    {
+      "type": "aut-num",
+      "aut-num": "AS64500",
+      "as-name": "FINSVC-CORE",
+      "descr": "Financial Services Autonomous System",
+      "import": "from AS64510 accept ANY",
+      "export": "to AS64510 announce AS64500",
+      "mnt-by": "MAINT-FINSVC-64500"
+    },
+    {
+      "type": "aut-num",
+      "aut-num": "AS64510",
+      "as-name": "TRANSIT-PROVIDER-A",
+      "descr": "Upstream transit for FINSVC",
+      "mnt-by": "MAINT-TRANSIT-A"
+    },
+    {
+      "type": "aut-num",
+      "aut-num": "AS64550",
+      "as-name": "REGIONAL-ISP",
+      "descr": "Regional ISP — no registered relationship with 203.0.113.0/24",
+      "mnt-by": "MAINT-REGIONAL"
+    },
+    {
+      "type": "aut-num",
+      "aut-num": "AS64999",
+      "as-name": "UNKNOWN-ACTOR",
+      "descr": "No IRR object previously registered for this ASN in the extract",
+      "mnt-by": "UNKNOWN"
+    },
+    {
+      "type": "as-set",
+      "as-set": "AS-FINSVC",
+      "members": ["AS64500"],
+      "mnt-by": "MAINT-FINSVC-64500"
+    }
+  ],
+  "notes": "AS64999 has no route objects covering 203.0.113.0/24. Any origin claim by AS64999 for this prefix is unauthorized according to this registry extract."
+}
