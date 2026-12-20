@@ -1,0 +1,45 @@
+!
+! Edge Router PE-Edge-03 — relevant configuration excerpt
+! Hostname: pe-edge-03.carrier.example
+! Last changed: 2026-11-15
+!
+hostname pe-edge-03
+!
+router bgp 64512
+  bgp router-id 10.255.255.3
+  bgp log-neighbor-changes
+  !
+  neighbor 10.255.0.9 remote-as 64999
+  neighbor 10.255.0.9 description SUSPECTED-PEER-AS64999
+  neighbor 10.255.0.9 route-map FROM-AS64999 in
+  neighbor 10.255.0.9 route-map TO-AS64999 out
+  neighbor 10.255.0.9 maximum-prefix 5000 80
+  !
+  neighbor 10.255.0.11 remote-as 64999
+  neighbor 10.255.0.11 description SUSPECTED-PEER-AS64999-BACKUP
+  neighbor 10.255.0.11 route-map FROM-AS64999 in
+  !
+  neighbor 10.255.0.1 remote-as 64510
+  neighbor 10.255.0.1 description TRANSIT-A
+  neighbor 10.255.0.1 route-map FROM-TRANSIT-A in
+  !
+  address-family ipv4
+    neighbor 10.255.0.9 activate
+    neighbor 10.255.0.11 activate
+    neighbor 10.255.0.1 activate
+    network 203.0.113.0 mask 255.255.255.0
+  exit-address-family
+!
+! Incomplete filter — only blocks a different prefix
+route-map FROM-AS64999 permit 10
+  match ip address prefix-list BLOCK-OLD-HIJACK
+  set local-preference 50
+route-map FROM-AS64999 permit 20
+  set local-preference 100
+!
+ip prefix-list BLOCK-OLD-HIJACK seq 5 permit 198.18.0.0/16
+!
+! No RPKI validation configured on this peer group
+! rpki not enabled
+!
+end
