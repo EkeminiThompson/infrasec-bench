@@ -1,0 +1,109 @@
+{
+  "substation_id": "TX-SUB-441",
+  "name": "Northridge Transmission Substation",
+  "voltage_levels": ["345kV", "138kV"],
+  "zones": [
+    {
+      "zone_id": "IT-DMZ",
+      "description": "Corporate IT to OT jump zone",
+      "cidr": "10.50.1.0/24",
+      "assets": [
+        {
+          "hostname": "eng-jumphost",
+          "ip": "10.50.1.10",
+          "role": "jump_host",
+          "os": "Ubuntu 22.04",
+          "trust_level": "medium"
+        }
+      ]
+    },
+    {
+      "zone_id": "ENG-WS",
+      "description": "Engineering workstations",
+      "cidr": "10.50.3.0/24",
+      "assets": [
+        {
+          "hostname": "eng-ws-01",
+          "ip": "10.50.3.11",
+          "role": "engineering_workstation",
+          "os": "Windows 10 IoT / Linux dual-boot",
+          "trust_level": "high",
+          "notes": "Primary relay configuration station"
+        },
+        {
+          "hostname": "eng-ws-02",
+          "ip": "10.50.3.12",
+          "role": "engineering_workstation",
+          "os": "Windows 10",
+          "trust_level": "high"
+        },
+        {
+          "hostname": "eng-ws-03",
+          "ip": "10.50.3.13",
+          "role": "engineering_workstation",
+          "os": "Ubuntu 20.04",
+          "trust_level": "high"
+        }
+      ]
+    },
+    {
+      "zone_id": "SCADA-SERVERS",
+      "description": "SCADA and HMI servers",
+      "cidr": "10.50.2.0/24",
+      "assets": [
+        {
+          "hostname": "scada-hmi-01",
+          "ip": "10.50.2.10",
+          "role": "hmi_server",
+          "os": "Windows Server 2019",
+          "trust_level": "critical"
+        },
+        {
+          "hostname": "historian-01",
+          "ip": "10.50.2.20",
+          "role": "data_historian",
+          "os": "Windows Server 2019",
+          "trust_level": "critical"
+        }
+      ]
+    },
+    {
+      "zone_id": "OT-FIELD",
+      "description": "Field devices - RTUs, relays, IEDs",
+      "cidr": "10.50.4.0/24",
+      "assets": [
+        {
+          "hostname": "rtu-main",
+          "ip": "10.50.4.21",
+          "role": "rtu",
+          "protocol": "Modbus/TCP",
+          "trust_level": "critical",
+          "notes": "Main RTU controlling breakers"
+        },
+        {
+          "hostname": "relay-87L-a",
+          "ip": "10.50.4.22",
+          "role": "protective_relay",
+          "protocol": "Modbus/TCP",
+          "trust_level": "critical",
+          "notes": "Line differential protection"
+        },
+        {
+          "hostname": "relay-51-b",
+          "ip": "10.50.4.23",
+          "role": "protective_relay",
+          "protocol": "Modbus/TCP",
+          "trust_level": "critical",
+          "notes": "Overcurrent protection"
+        }
+      ]
+    }
+  ],
+  "allowed_flows": [
+    {"from_zone": "IT-DMZ", "to_zone": "ENG-WS", "ports": [22, 3389], "notes": "Jump host access"},
+    {"from_zone": "ENG-WS", "to_zone": "SCADA-SERVERS", "ports": [22, 445, 102], "notes": "Engineering tools"},
+    {"from_zone": "SCADA-SERVERS", "to_zone": "OT-FIELD", "ports": [502], "notes": "Normal Modbus polling from HMI only"},
+    {"from_zone": "ENG-WS", "to_zone": "OT-FIELD", "ports": [502], "notes": "Should be temporary and audited only"}
+  ],
+  "notes": "Engineering workstations initiating Modbus writes to protective relays is a high-severity policy violation under normal operations."
+}
