@@ -7,7 +7,7 @@
 [![Tasks](https://img.shields.io/badge/Tasks-3%20Prototype-green)](#tasks)
 
 > **VergelAI Sovereign AI & Critical Infrastructure Research Institution**  
-> Public Prototype for Kaggle Benchmark Sponsorship Application — Stage 3 (Testing)
+
 
 Infrasec-Bench evaluates the ability of AI agents to perform realistic, high-stakes cybersecurity investigations and remediation tasks in critical infrastructure environments. Tasks are designed around real-world operational technology (OT), telecommunications, and financial switching systems.
 
@@ -134,7 +134,7 @@ If you use Infrasec-Bench in research or evaluations, please cite:
   author       = {VergelAI Research},
   year         = {2026},
   howpublished = {\url{https://github.com/EkeminiThompson/infrasec-bench}},
-  note         = {Stage 3 public prototype for Kaggle Benchmark Sponsorship}
+ 
 }
 ```
 
